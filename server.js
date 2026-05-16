@@ -29,6 +29,16 @@ app.post("/api/save", (req, res) => {
   res.status(201).json({ id: result.lastInsertRowid, message: "Saved" });
 });
 
+app.get("/api/save", (req, res) => {
+  const data = req.query.data;
+  if (!data) {
+    return res.status(400).json({ error: "Missing 'data' query param" });
+  }
+  const stmt = db.prepare("INSERT INTO entries (data) VALUES (?)");
+  const result = stmt.run(JSON.stringify(data));
+  res.status(201).json({ id: result.lastInsertRowid, message: "Saved" });
+});
+
 app.get("/api/entries", (req, res) => {
   const rows = db.prepare("SELECT * FROM entries ORDER BY id DESC").all();
   res.json(rows.map((r) => ({ ...r, data: JSON.parse(r.data) })));
