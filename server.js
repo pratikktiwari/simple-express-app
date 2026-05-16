@@ -39,6 +39,11 @@ app.get("/api/save", (req, res) => {
   res.status(201).json({ id: result.lastInsertRowid, message: "Saved" });
 });
 
+app.get("/api/clear", (req, res) => {
+  const result = db.prepare("DELETE FROM entries").run();
+  res.json({ message: "Cleared", deleted: result.changes });
+});
+
 app.get("/api/entries", (req, res) => {
   const rows = db.prepare("SELECT * FROM entries ORDER BY id DESC").all();
   res.json(rows.map((r) => ({ ...r, data: JSON.parse(r.data) })));
