@@ -2,18 +2,16 @@
   "name": "test-save",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@netlify/functions": "^5.2.1",
     "better-sqlite3": "^12.10.0",
     "cors": "^2.8.6",
-    "express": "^5.2.1",
-    "serverless-http": "^4.0.0"
+    "express": "^5.2.1"
   }
 }
